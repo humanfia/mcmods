@@ -1,0 +1,108 @@
+{
+  "loader": "neoforge",
+  "mod_id": "guardian",
+  "version": "1.0.0",
+  "description": "Protects the area around the world spawn from PvP and explosions.\nServer-side only.",
+  "name": "Guardian",
+  "class_name": "Guardian",
+  "mappings": "mojmap",
+  "fields": [
+    {
+      "name": "MOD_ID",
+      "type": "string",
+      "default": "guardian",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/com/ojace/guardian/Guardian.java:22"
+    },
+    {
+      "name": "protectionRadius",
+      "type": "int",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 1000000,
+      "persistent": true,
+      "source": "src/main/java/com/ojace/guardian/GuardianConfig.java:9"
+    },
+    {
+      "name": "protectPvP",
+      "type": "bool",
+      "default": true,
+      "minimum": null,
+      "maximum": null,
+      "persistent": true,
+      "source": "src/main/java/com/ojace/guardian/GuardianConfig.java:10"
+    },
+    {
+      "name": "protectExplosions",
+      "type": "bool",
+      "default": true,
+      "minimum": null,
+      "maximum": null,
+      "persistent": true,
+      "source": "src/main/java/com/ojace/guardian/GuardianConfig.java:11"
+    }
+  ],
+  "commands": [],
+  "events": [
+    {
+      "kind": "attack",
+      "body": [
+        [
+          "spawn_filter",
+          {
+            "kind": "attack",
+            "source": "src/main/java/com/ojace/guardian/Guardian.java:38",
+            "enabled": "protectPvP",
+            "player_target": true,
+            "radius": "protectionRadius",
+            "comparison": "<="
+          }
+        ]
+      ],
+      "source": "src/main/java/com/ojace/guardian/Guardian.java:38"
+    },
+    {
+      "kind": "explosion",
+      "body": [
+        [
+          "spawn_filter",
+          {
+            "kind": "explosion",
+            "source": "src/main/java/com/ojace/guardian/Guardian.java:54",
+            "enabled": "protectExplosions",
+            "blocks": true,
+            "entities": true,
+            "radius": "protectionRadius",
+            "comparison": "<="
+          }
+        ]
+      ],
+      "source": "src/main/java/com/ojace/guardian/Guardian.java:54"
+    }
+  ],
+  "warnings": [],
+  "metadata": {
+    "loader": "neoforge",
+    "mod_id": "guardian",
+    "version": "1.0.0",
+    "name": "Guardian",
+    "description": "Protects the area around the world spawn from PvP and explosions.\nServer-side only.",
+    "entrypoints": [
+      "com.ojace.guardian.Guardian"
+    ],
+    "client_entrypoints": [],
+    "mixins": [],
+    "client_mixins": [],
+    "mixin_configs": [],
+    "environment": "*",
+    "descriptor": "src/main/templates/META-INF/neoforge.mods.toml",
+    "warnings": [],
+    "minecraft_version": "1.21.1",
+    "minecraft_constraint": "[1.21.1]"
+  },
+  "custom_items": [],
+  "custom_blocks": [],
+  "packet_handlers": []
+}

@@ -1,0 +1,42 @@
+{
+  "catalog_name": "PingCheck",
+  "upstream": {
+    "project": "PingCheck",
+    "url": "https://github.com/riique/PingCheck",
+    "commit_sha": "fed1ed5ae55c8ed2a8e2dd1bd2a83a8e3def50c2",
+    "loader": "Fabric",
+    "minecraft_version": "1.20.2",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "license_sha256": "d79532d7d2a3f11d1ed42f2456a5ec3a3381cecaa6f4c051630e19623cab0202"
+  },
+  "generator": {
+    "version": "4.0.0",
+    "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+    "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+    "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+  },
+  "target": {
+    "levilamina": "26.60.14",
+    "bds": "1.26.60.6",
+    "symbolprovider": "1.3.0",
+    "language": "C++20"
+  },
+  "manifest_entry": "pingcheck.dll",
+  "migration": "Deterministic V4 migration",
+  "file_sha256": {
+    "LICENSE": "d79532d7d2a3f11d1ed42f2456a5ec3a3381cecaa6f4c051630e19623cab0202",
+    "bin/pingcheck.dll": "ee8c2489deaa56a485cdf0a99370b164c9f10864d8b64aa7eb0f2448afd8c0e2",
+    "manifest.json": "1e01a2e9891d533098d6134332f0765bcf2d53df5a72871946c9c02e0ecebab6",
+    "mod_ir.json": "465dabfe933f63726bae9f6d7d1c4d519d052369cbbb4f94db1832480974b2a6",
+    "src/mod/Config.h": "b4d274ec7f1098d026576fd965c2b2b794a1fdf358110753017d28cb40644ae3",
+    "src/mod/JavaRuntime.h": "447ebaa19017496e17831b26e2bc6dd2a48dbe742b3831ff00cd606a309ae579",
+    "src/mod/MemoryOperators.cpp": "79ec1d020fb14018f938f9364bd9e91a2ca2f3d7f44b7bba7fdf07d453df5d08",
+    "src/mod/PingCheckMod.cpp": "f3c7387766275b3bf6fee0c9ff3829bd37a32cfc9470e65d3d1c6c8ba8f1276f",
+    "src/mod/PingCheckMod.h": "ee44d7e2ddfd3318a972cf0a6260f8ad2a0cd45559979094fc462fb6c023956d",
+    "src/mod/SelectorRuntime.h": "83916e8379c8d664fb4a05349f1c96ce130d2fa536882730c5dbed6b2f99c967",
+    "src/mod/ServerRuntime.h": "2641570fefa95c415be4c68ad5acf657e9d86772afa8bb20c8752d24b0dc6f78",
+    "src/mod/TickQueue.h": "8918274724dff758c3c57b76cb4d25d981df9f3f1506a73f662b8875f89d7dc9",
+    "xmake.lua": "684a1d280d9d1834fa991493746b0ea40420f7127e00bfeb01418cfe7f71298d"
+  }
+}

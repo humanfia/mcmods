@@ -1,0 +1,40 @@
+{
+  "catalog_name": "guardian",
+  "upstream": {
+    "project": "guardian",
+    "url": "https://github.com/ojace8143/guardian",
+    "commit_sha": "00fb95d90fbebc984ab7abb6545ce1af8a82e372",
+    "loader": "NeoForge",
+    "minecraft_version": "1.21.1",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "license_sha256": "7b3fcc827e8201c603b1ff42caebdb015cf7479f45682457f2c8f4e4eed8cc95"
+  },
+  "generator": {
+    "commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+    "version": "4.0.0"
+  },
+  "target": {
+    "levilamina": "26.60.14",
+    "bds": "1.26.60.6",
+    "symbolprovider": "1.3.0",
+    "language": "C++20"
+  },
+  "manifest_entry": "guardian.dll",
+  "migration": "Deterministic V4 migration",
+  "file_sha256": {
+    "LICENSE": "7b3fcc827e8201c603b1ff42caebdb015cf7479f45682457f2c8f4e4eed8cc95",
+    "bin/guardian.dll": "6eb96c513aa1bc3c0abe9b25e72cd81edf6f06ba864082459e1dd2788cba4e7a",
+    "manifest.json": "6a803d2e10d5d339ce1b40cbb193f45b26ab2463f13ecf9d30c1119272ea1acf",
+    "mod_ir.json": "37e7f0d6757c9b187e2dea816cee485a6b4de4978679e41cb14526deff04c311",
+    "src/mod/CombatRuntime.h": "1d144eb4a436f5cde097ab3c12e9eb141698b2f8dab1572b974726d557fb6922",
+    "src/mod/Config.h": "79073c874f106d7d887ed7638fa67915772ad357c1c52d87a18a9b28d8c522a7",
+    "src/mod/Guardian.cpp": "6e8d0735e1b55198ac8afc6471b908445befed1b1cde7d4aa47ee102fb3ce08a",
+    "src/mod/Guardian.h": "cc7a9904b9ad9e69b3f9375ca988e5b20d506499cbd7cf1322e8560027fd27de",
+    "src/mod/JavaRuntime.h": "447ebaa19017496e17831b26e2bc6dd2a48dbe742b3831ff00cd606a309ae579",
+    "src/mod/MemoryOperators.cpp": "79ec1d020fb14018f938f9364bd9e91a2ca2f3d7f44b7bba7fdf07d453df5d08",
+    "src/mod/ServerRuntime.h": "1a1cf78fe97cf333f815d08eeb2df119d47cec323f34a556719fe542c6790888",
+    "src/mod/TickQueue.h": "8918274724dff758c3c57b76cb4d25d981df9f3f1506a73f662b8875f89d7dc9",
+    "xmake.lua": "78d2692beb4c00003062b2da146d1d33ba203823bd1a6a6b06c8128f0bf5777c"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "catalog_name": "Reply",
+  "upstream": {
+    "project": "Reply",
+    "url": "https://github.com/BaconCat1/Reply",
+    "commit_sha": "ffb6b0ec516f3602ee42c94a28be51a93c08f01e",
+    "loader": "Fabric",
+    "minecraft_version": "1.21",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "license_sha256": "a93ecf39de7b6a3887ecf19077214da286022664c7233a42406bb5a3d99326c7"
+  },
+  "generator": {
+    "version": "4.0.0",
+    "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+    "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+    "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+  },
+  "target": {
+    "levilamina": "26.60.14",
+    "bds": "1.26.60.6",
+    "symbolprovider": "1.3.0",
+    "language": "C++20"
+  },
+  "manifest_entry": "reply.dll",
+  "migration": "Deterministic V4 migration",
+  "file_sha256": {
+    "LICENSE": "a93ecf39de7b6a3887ecf19077214da286022664c7233a42406bb5a3d99326c7",
+    "bin/reply.dll": "3cbd10ac4f41297ca5f076f24fec59b6c8461d61f7c5cd15b3a247f79d34cf20",
+    "manifest.json": "2d3c0ed7bd64ff8012a14e9874252d8aef9ae89a66728e394fd74f3d5f5ac58a",
+    "mod_ir.json": "4a0cf7e135f0892b8154c117ae6bc31211be69a09ec46292e0c9e9cc3dca4cc7",
+    "src/mod/Config.h": "9290e9e8d458b93172f8e078f0dccbb745292fe6b9cf5e81654998f702124736",
+    "src/mod/JavaRuntime.h": "447ebaa19017496e17831b26e2bc6dd2a48dbe742b3831ff00cd606a309ae579",
+    "src/mod/MemoryOperators.cpp": "79ec1d020fb14018f938f9364bd9e91a2ca2f3d7f44b7bba7fdf07d453df5d08",
+    "src/mod/Reply.cpp": "63df49273650609d391c3a267c8101ba5d3de5e40778e076f4fb6d07357bc4a1",
+    "src/mod/Reply.h": "f637706e5cf4e696e01a1d047529a5281fce64de7fc3b2ab8d08071d82548dd4",
+    "src/mod/SelectorRuntime.h": "83916e8379c8d664fb4a05349f1c96ce130d2fa536882730c5dbed6b2f99c967",
+    "src/mod/ServerRuntime.h": "7d246eb75cb0bb3907df1e4a94c61c7d96a1bb072c3c4c471b16cd6a5ba3a02a",
+    "src/mod/TickQueue.h": "8918274724dff758c3c57b76cb4d25d981df9f3f1506a73f662b8875f89d7dc9",
+    "xmake.lua": "aacce8890606e6620788d5f2f924c6f751c17ac8fdf0cbc1a31d8db58dbd77fe"
+  }
+}

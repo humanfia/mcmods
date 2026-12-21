@@ -1,0 +1,323 @@
+{
+  "loader": "fabric",
+  "mod_id": "pingcheck",
+  "version": "1.0.0",
+  "description": "Comando /ping <nick> para ver a lat\u00eancia de um jogador.",
+  "name": "PingCheck",
+  "class_name": "PingCheckMod",
+  "mappings": "yarn",
+  "fields": [
+    {
+      "name": "MOD_ID",
+      "type": "string",
+      "default": "pingcheck",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/com/riique/pingcheck/PingCheckMod.java:19"
+    }
+  ],
+  "commands": [
+    {
+      "path": [
+        "ping"
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "require_player"
+        ],
+        [
+          "set",
+          [
+            "var",
+            "inlined1_player"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "inlined2_ms"
+          ],
+          [
+            "ctx",
+            "latency"
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "inlined3_color"
+          ],
+          [
+            "?:",
+            [
+              "<",
+              [
+                "var",
+                "inlined2_ms"
+              ],
+              50
+            ],
+            "\u00a7a",
+            [
+              "?:",
+              [
+                "<",
+                [
+                  "var",
+                  "inlined2_ms"
+                ],
+                100
+              ],
+              "\u00a7e",
+              [
+                "?:",
+                [
+                  "<",
+                  [
+                    "var",
+                    "inlined2_ms"
+                  ],
+                  200
+                ],
+                "\u00a76",
+                "\u00a7c"
+              ]
+            ]
+          ]
+        ],
+        [
+          "reply",
+          [
+            "+",
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "+",
+                    "",
+                    [
+                      "styled",
+                      "PingCheck",
+                      "\u00a7b",
+                      "\u00a7l"
+                    ]
+                  ],
+                  [
+                    "styled",
+                    " \u00bb ",
+                    "\u00a78"
+                  ]
+                ],
+                [
+                  "styled",
+                  [
+                    "var",
+                    "inlined1_player"
+                  ],
+                  "\u00a7e"
+                ]
+              ],
+              [
+                "styled",
+                ": ",
+                "\u00a77"
+              ]
+            ],
+            [
+              "styled",
+              [
+                "+",
+                [
+                  "var",
+                  "inlined2_ms"
+                ],
+                " ms"
+              ],
+              [
+                "var",
+                "inlined3_color"
+              ],
+              "\u00a7l"
+            ]
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/riique/pingcheck/PingCheckMod.java:34"
+    },
+    {
+      "path": [
+        "ping",
+        {
+          "name": "player",
+          "type": "player",
+          "minimum": null,
+          "maximum": null
+        }
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "set",
+          [
+            "var",
+            "inlined2_ms"
+          ],
+          [
+            "latency",
+            [
+              "arg",
+              "player"
+            ]
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "inlined3_color"
+          ],
+          [
+            "?:",
+            [
+              "<",
+              [
+                "var",
+                "inlined2_ms"
+              ],
+              50
+            ],
+            "\u00a7a",
+            [
+              "?:",
+              [
+                "<",
+                [
+                  "var",
+                  "inlined2_ms"
+                ],
+                100
+              ],
+              "\u00a7e",
+              [
+                "?:",
+                [
+                  "<",
+                  [
+                    "var",
+                    "inlined2_ms"
+                  ],
+                  200
+                ],
+                "\u00a76",
+                "\u00a7c"
+              ]
+            ]
+          ]
+        ],
+        [
+          "reply",
+          [
+            "+",
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "+",
+                    "",
+                    [
+                      "styled",
+                      "PingCheck",
+                      "\u00a7b",
+                      "\u00a7l"
+                    ]
+                  ],
+                  [
+                    "styled",
+                    " \u00bb ",
+                    "\u00a78"
+                  ]
+                ],
+                [
+                  "styled",
+                  [
+                    "arg",
+                    "player"
+                  ],
+                  "\u00a7e"
+                ]
+              ],
+              [
+                "styled",
+                ": ",
+                "\u00a77"
+              ]
+            ],
+            [
+              "styled",
+              [
+                "+",
+                [
+                  "var",
+                  "inlined2_ms"
+                ],
+                " ms"
+              ],
+              [
+                "var",
+                "inlined3_color"
+              ],
+              "\u00a7l"
+            ]
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/riique/pingcheck/PingCheckMod.java:37"
+    }
+  ],
+  "events": [],
+  "warnings": [],
+  "metadata": {
+    "loader": "fabric",
+    "mod_id": "pingcheck",
+    "version": "1.0.0",
+    "name": "PingCheck",
+    "description": "Comando /ping <nick> para ver a lat\u00eancia de um jogador.",
+    "entrypoints": [
+      "com.riique.pingcheck.PingCheckMod"
+    ],
+    "client_entrypoints": [],
+    "mixins": [],
+    "client_mixins": [],
+    "mixin_configs": [],
+    "environment": "*",
+    "descriptor": "src/main/resources/fabric.mod.json",
+    "warnings": [],
+    "minecraft_version": "1.20.2",
+    "minecraft_constraint": "~1.20.2"
+  },
+  "custom_items": [],
+  "custom_blocks": [],
+  "packet_handlers": []
+}

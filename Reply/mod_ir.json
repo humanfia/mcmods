@@ -1,0 +1,552 @@
+{
+  "loader": "fabric",
+  "mod_id": "reply",
+  "version": "1.0.0",
+  "description": "Adds a command - /r <message> - so players can easily reply to the last person that whispered them.",
+  "name": "/r",
+  "class_name": "Reply",
+  "mappings": "yarn",
+  "fields": [
+    {
+      "name": "lastMessageSender",
+      "type": "peers",
+      "default": {},
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/com/reply/Command.java:16"
+    },
+    {
+      "name": "ID",
+      "type": "string",
+      "default": "reply",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/com/reply/Reply.java:13"
+    }
+  ],
+  "commands": [
+    {
+      "path": [
+        "r",
+        {
+          "name": "message",
+          "type": "greedy",
+          "minimum": null,
+          "maximum": null
+        }
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "require_player"
+        ],
+        [
+          "set",
+          [
+            "var",
+            "player"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "playerUUID"
+          ],
+          [
+            "ctx",
+            "uuid"
+          ]
+        ],
+        [
+          "if",
+          [
+            "!",
+            [
+              "containsKey",
+              [
+                "field",
+                "lastMessageSender"
+              ],
+              [
+                "var",
+                "playerUUID"
+              ]
+            ]
+          ],
+          [
+            [
+              "reply",
+              "No one to reply to."
+            ],
+            [
+              "return",
+              1
+            ]
+          ],
+          []
+        ],
+        [
+          "set",
+          [
+            "var",
+            "targetUUID"
+          ],
+          [
+            "get",
+            [
+              "field",
+              "lastMessageSender"
+            ],
+            [
+              "var",
+              "playerUUID"
+            ]
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "targetPlayer"
+          ],
+          [
+            "uuid_name",
+            [
+              "var",
+              "targetUUID"
+            ]
+          ]
+        ],
+        [
+          "if",
+          [
+            "==",
+            [
+              "var",
+              "targetPlayer"
+            ],
+            null
+          ],
+          [
+            [
+              "reply",
+              "Player is not online."
+            ],
+            [
+              "return",
+              1
+            ]
+          ],
+          []
+        ],
+        [
+          "set",
+          [
+            "var",
+            "message"
+          ],
+          [
+            "arg",
+            "message"
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "command"
+          ],
+          [
+            "format",
+            "/tell %s %s",
+            [
+              "var",
+              "targetPlayer"
+            ],
+            [
+              "var",
+              "message"
+            ]
+          ]
+        ],
+        [
+          "private_command",
+          [
+            "var",
+            "targetPlayer"
+          ],
+          [
+            "var",
+            "message"
+          ],
+          "tell"
+        ],
+        [
+          "expr",
+          [
+            "put",
+            [
+              "field",
+              "lastMessageSender"
+            ],
+            [
+              "var",
+              "targetUUID"
+            ],
+            [
+              "var",
+              "playerUUID"
+            ]
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/reply/Command.java:44"
+    },
+    {
+      "path": [
+        "msg",
+        {
+          "name": "recipient",
+          "type": "player",
+          "minimum": null,
+          "maximum": null
+        },
+        {
+          "name": "text",
+          "type": "greedy",
+          "minimum": null,
+          "maximum": null
+        }
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "set",
+          [
+            "var",
+            "sender"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "if",
+          [
+            "!=",
+            [
+              "var",
+              "sender"
+            ],
+            null
+          ],
+          [
+            [
+              "set",
+              [
+                "var",
+                "target"
+              ],
+              [
+                "arg",
+                "recipient"
+              ]
+            ],
+            [
+              "expr",
+              [
+                "put",
+                [
+                  "field",
+                  "lastMessageSender"
+                ],
+                [
+                  "uuid",
+                  [
+                    "var",
+                    "target"
+                  ]
+                ],
+                [
+                  "ctx",
+                  "uuid"
+                ]
+              ]
+            ]
+          ],
+          []
+        ],
+        [
+          "whisper",
+          [
+            "arg",
+            "recipient"
+          ],
+          [
+            "arg",
+            "text"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/reply/mixin/MessageCommandMixin.java:16"
+    },
+    {
+      "path": [
+        "tell",
+        {
+          "name": "recipient",
+          "type": "player",
+          "minimum": null,
+          "maximum": null
+        },
+        {
+          "name": "text",
+          "type": "greedy",
+          "minimum": null,
+          "maximum": null
+        }
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "set",
+          [
+            "var",
+            "sender"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "if",
+          [
+            "!=",
+            [
+              "var",
+              "sender"
+            ],
+            null
+          ],
+          [
+            [
+              "set",
+              [
+                "var",
+                "target"
+              ],
+              [
+                "arg",
+                "recipient"
+              ]
+            ],
+            [
+              "expr",
+              [
+                "put",
+                [
+                  "field",
+                  "lastMessageSender"
+                ],
+                [
+                  "uuid",
+                  [
+                    "var",
+                    "target"
+                  ]
+                ],
+                [
+                  "ctx",
+                  "uuid"
+                ]
+              ]
+            ]
+          ],
+          []
+        ],
+        [
+          "whisper",
+          [
+            "arg",
+            "recipient"
+          ],
+          [
+            "arg",
+            "text"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/reply/mixin/MessageCommandMixin.java:16"
+    },
+    {
+      "path": [
+        "w",
+        {
+          "name": "recipient",
+          "type": "player",
+          "minimum": null,
+          "maximum": null
+        },
+        {
+          "name": "text",
+          "type": "greedy",
+          "minimum": null,
+          "maximum": null
+        }
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "set",
+          [
+            "var",
+            "sender"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "if",
+          [
+            "!=",
+            [
+              "var",
+              "sender"
+            ],
+            null
+          ],
+          [
+            [
+              "set",
+              [
+                "var",
+                "target"
+              ],
+              [
+                "arg",
+                "recipient"
+              ]
+            ],
+            [
+              "expr",
+              [
+                "put",
+                [
+                  "field",
+                  "lastMessageSender"
+                ],
+                [
+                  "uuid",
+                  [
+                    "var",
+                    "target"
+                  ]
+                ],
+                [
+                  "ctx",
+                  "uuid"
+                ]
+              ]
+            ]
+          ],
+          []
+        ],
+        [
+          "whisper",
+          [
+            "arg",
+            "recipient"
+          ],
+          [
+            "arg",
+            "text"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/com/reply/mixin/MessageCommandMixin.java:16"
+    }
+  ],
+  "events": [],
+  "warnings": [],
+  "metadata": {
+    "loader": "fabric",
+    "mod_id": "reply",
+    "version": "1.0.0",
+    "name": "/r",
+    "description": "Adds a command - /r <message> - so players can easily reply to the last person that whispered them.",
+    "entrypoints": [
+      "com.reply.Reply"
+    ],
+    "client_entrypoints": [],
+    "mixins": [
+      "com.reply.mixin.MessageCommandMixin",
+      "com.reply.mixin.MinecraftServerMixin"
+    ],
+    "client_mixins": [],
+    "mixin_configs": [
+      "reply.mixins.json"
+    ],
+    "environment": "*",
+    "descriptor": "src/main/resources/fabric.mod.json",
+    "warnings": [],
+    "minecraft_version": "1.21",
+    "minecraft_constraint": "~1.21",
+    "message_hook": {
+      "source": "src/main/java/com/reply/mixin/MessageCommandMixin.java:16",
+      "roots": [
+        "msg",
+        "tell",
+        "w"
+      ],
+      "commands": [
+        1,
+        2,
+        3
+      ],
+      "scope": "harness-only",
+      "production_observer": "TextPacketType::Whisper",
+      "requires_zone1_review": true,
+      "peer_route": {
+        "map": "lastMessageSender",
+        "missing": "No one to reply to.",
+        "offline": "Player is not online.",
+        "verb": "tell",
+        "literal": "r",
+        "argument": "message",
+        "source": "src/main/java/com/reply/Command.java:44",
+        "hook_source": "src/main/java/com/reply/mixin/MessageCommandMixin.java:16",
+        "direction": "recipient_to_sender"
+      }
+    }
+  },
+  "custom_items": [],
+  "custom_blocks": [],
+  "packet_handlers": []
+}

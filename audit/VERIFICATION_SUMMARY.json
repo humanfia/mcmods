@@ -1,0 +1,262 @@
+{
+  "target": {
+    "wine": "11.0",
+    "bds": "1.26.60.6",
+    "levilamina": "26.60.14",
+    "symbolprovider": "1.3.0",
+    "architecture": "Windows x64"
+  },
+  "scope": "COMPLETE applies only to the audited behaviors. All five packaged DLLs were exercised on the live server with simulated players, not authenticated clients.",
+  "latency": "Separate processes hosted the two /ping providers. Loopback actors lack RakNet peer RTT and reported Latency unavailable. A test driver supplied controlled network status values for numeric checks, not actual client round trips.",
+  "pe_verifier": "llvm-readobj 21.1.8: executable entry and load export, readable non-executable memory marker, LeviLamina resolver and exclusively delayed Bedrock imports.",
+  "projects": {
+    "guardian": {
+      "path": "guardian",
+      "upstream": {
+        "project": "guardian",
+        "url": "https://github.com/ojace8143/guardian",
+        "commit_sha": "00fb95d90fbebc984ab7abb6545ce1af8a82e372",
+        "loader": "NeoForge",
+        "minecraft_version": "1.21.1",
+        "license": "MIT",
+        "license_path": "LICENSE",
+        "license_sha256": "7b3fcc827e8201c603b1ff42caebdb015cf7479f45682457f2c8f4e4eed8cc95"
+      },
+      "generator": {
+        "commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+        "version": "4.0.0"
+      },
+      "provenance_sha256": "8e822fada918de8b6e5e0c2363454075d15a567461f3aced52ef935b24e69283",
+      "dll": "bin/guardian.dll",
+      "dll_sha256": "6eb96c513aa1bc3c0abe9b25e72cd81edf6f06ba864082459e1dd2788cba4e7a",
+      "bytes": 495104,
+      "format": "PE32+ AMD64",
+      "entrypoint": 385204,
+      "exports": {
+        "ll_memory_operator_overrided": 396052,
+        "ll_mod_load": 7344
+      },
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "levilamina.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [
+        "bedrock_runtime.dll"
+      ],
+      "ir_warning_count": 0,
+      "audit_status": "COMPLETE",
+      "live_bds": "With protection radius 2, the simulated attack was cancelled near spawn and succeeded away from spawn. TNT left the center glass intact and destroyed the outside control.",
+      "live_log_sha256": {
+        "latest.log": "6891acc8e707ffc7bd1209a1563fde3ff8af2a173ed37094e75b4e10db4cd126",
+        "simplayer.log": "deaeea8f9f664df0c853528d48e237ba536261d815d8766ddd5f7749fc2b4cf9",
+        "commands.log": "df75a08bc00df9b31e212b649dbc6258d7e56f3deb2048037f5b73354f1aa8b9"
+      }
+    },
+    "PingCheck": {
+      "path": "PingCheck",
+      "upstream": {
+        "project": "PingCheck",
+        "url": "https://github.com/riique/PingCheck",
+        "commit_sha": "fed1ed5ae55c8ed2a8e2dd1bd2a83a8e3def50c2",
+        "loader": "Fabric",
+        "minecraft_version": "1.20.2",
+        "license": "MIT",
+        "license_path": "LICENSE",
+        "license_sha256": "d79532d7d2a3f11d1ed42f2456a5ec3a3381cecaa6f4c051630e19623cab0202"
+      },
+      "generator": {
+        "version": "4.0.0",
+        "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+        "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+        "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+      },
+      "provenance_sha256": "1ffc213acdc2b59778db2676d1611fba0c12f63f139154816884fae05e5d85ad",
+      "dll": "bin/pingcheck.dll",
+      "dll_sha256": "ee8c2489deaa56a485cdf0a99370b164c9f10864d8b64aa7eb0f2448afd8c0e2",
+      "bytes": 513024,
+      "format": "PE32+ AMD64",
+      "entrypoint": 396052,
+      "exports": {
+        "ll_memory_operator_overrided": 401408,
+        "ll_mod_load": 8768
+      },
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "levilamina.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [
+        "bedrock_runtime.dll"
+      ],
+      "ir_warning_count": 0,
+      "audit_status": "COMPLETE",
+      "live_bds": "18 exact formatted self and target responses with controlled latency, including color transitions at 50, 100 and 200 ms. Missing, multiple and non-player self targets rejected."
+    },
+    "ping": {
+      "path": "ping",
+      "upstream": {
+        "project": "ping",
+        "url": "https://github.com/supsm/ping",
+        "commit_sha": "4c94ae9ab99d81cce7fb80425f9f9427e5e5b744",
+        "loader": "Fabric",
+        "minecraft_version": "1.21.3",
+        "license": "MIT",
+        "license_path": "LICENSE",
+        "license_sha256": "dcfdac5eb53269adfa3021cc19949fff1582523a189843939cb682742977bad3"
+      },
+      "generator": {
+        "version": "4.0.0",
+        "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+        "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+        "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+      },
+      "provenance_sha256": "b6c813e467c20f1a88ca5375e5177eaa7fbfc7ecd4067d48ecd9999adcbdab5a",
+      "dll": "bin/ping.dll",
+      "dll_sha256": "5d3004ec5d4396fc82502ffe5ed72ff463b561a944589a2d52101706d3d38827",
+      "bytes": 477696,
+      "format": "PE32+ AMD64",
+      "entrypoint": 370644,
+      "exports": {
+        "ll_memory_operator_overrided": 379536,
+        "ll_mod_load": 6688
+      },
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "levilamina.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [
+        "bedrock_runtime.dll"
+      ],
+      "ir_warning_count": 0,
+      "audit_status": "COMPLETE",
+      "live_bds": "Nine controlled numeric responses in milliseconds; console invocation returned silently."
+    },
+    "Reply": {
+      "path": "Reply",
+      "upstream": {
+        "project": "Reply",
+        "url": "https://github.com/BaconCat1/Reply",
+        "commit_sha": "ffb6b0ec516f3602ee42c94a28be51a93c08f01e",
+        "loader": "Fabric",
+        "minecraft_version": "1.21",
+        "license": "MIT",
+        "license_path": "LICENSE",
+        "license_sha256": "a93ecf39de7b6a3887ecf19077214da286022664c7233a42406bb5a3d99326c7"
+      },
+      "generator": {
+        "version": "4.0.0",
+        "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+        "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+        "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+      },
+      "provenance_sha256": "9f552a17993d521f491513e9e4007b76ad648b8afc32efd371b8762b25c29293",
+      "dll": "bin/reply.dll",
+      "dll_sha256": "3cbd10ac4f41297ca5f076f24fec59b6c8461d61f7c5cd15b3a247f79d34cf20",
+      "bytes": 548864,
+      "format": "PE32+ AMD64",
+      "entrypoint": 415620,
+      "exports": {
+        "ll_memory_operator_overrided": 417792,
+        "ll_mod_load": 8912
+      },
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "levilamina.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [
+        "bedrock_runtime.dll"
+      ],
+      "ir_warning_count": 0,
+      "audit_status": "COMPLETE",
+      "live_bds": "21 expected whisper packets per run across msg, tell, w and reverse replies, including two-recipient selectors. No-peer, console, failed-target and offline controls passed."
+    },
+    "break-fast-mod-mc": {
+      "path": "break-fast-mod-mc",
+      "upstream": {
+        "project": "break-fast-mod-mc",
+        "url": "https://github.com/leandroblandi/break-fast-mod-mc",
+        "commit_sha": "fd83f9193b818d7c3daee82b2d8b3ef5361c115f",
+        "loader": "Forge",
+        "minecraft_version": "1.19.2",
+        "license": "MIT",
+        "license_path": "LICENSE",
+        "license_sha256": "447184e21652cfa609fcef41fd7fa6cd1f969f49009743086a1f3d3e8991bb95"
+      },
+      "generator": {
+        "version": "4.0.0",
+        "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+        "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+        "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+      },
+      "provenance_sha256": "65e36c6cc60ad3f67cc7115ccf154a7f31ca6f30ae88ca0ce27122407abc560e",
+      "dll": "bin/breakfastmod.dll",
+      "dll_sha256": "ca8939ded1bec4e6628346f03ff459867babebbe6e194906a0e343494f4a705e",
+      "bytes": 549376,
+      "format": "PE32+ AMD64",
+      "entrypoint": 415428,
+      "exports": {
+        "ll_memory_operator_overrided": 426036,
+        "ll_mod_load": 9344
+      },
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "levilamina.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [
+        "bedrock_runtime.dll"
+      ],
+      "ir_warning_count": 0,
+      "audit_status": "COMPLETE",
+      "live_bds": "15 block checks with simulated mining and controlled break events, including steep pitch, tool category, disabled mode and bedrock. Both console toggles rejected."
+    }
+  }
+}

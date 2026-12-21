@@ -1,0 +1,781 @@
+{
+  "loader": "forge",
+  "mod_id": "breakfastmod",
+  "version": "1.0.0",
+  "description": "Mod para minar en 3x3 m\u00e1s r\u00e1pido con un comando para activarlo o desactivarlo.",
+  "name": "BreakFast Mod",
+  "class_name": "BreakFastEventsHandler",
+  "mappings": "mojmap",
+  "fields": [
+    {
+      "name": "onlyWithTools",
+      "type": "bool",
+      "default": true,
+      "minimum": null,
+      "maximum": null,
+      "persistent": true,
+      "source": "src/main/java/xyz/elebe/breakfast/config/BreakFastConfig.java:9"
+    },
+    {
+      "name": "maxBlocks",
+      "type": "int",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10,
+      "persistent": true,
+      "source": "src/main/java/xyz/elebe/breakfast/config/BreakFastConfig.java:10"
+    },
+    {
+      "name": "COMMAND_NAME",
+      "type": "string",
+      "default": "bf",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:6"
+    },
+    {
+      "name": "COMMAND_ACTIVATE_LITERAL",
+      "type": "string",
+      "default": "enable",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:9"
+    },
+    {
+      "name": "COMMAND_DEACTIVATE_LITERAL",
+      "type": "string",
+      "default": "disable",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:10"
+    },
+    {
+      "name": "PLAYER_OUTPUT_COMMAND_ACTIVATION",
+      "type": "string",
+      "default": "[BreakFast] Ultra mining mode enabled",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:13"
+    },
+    {
+      "name": "PLAYER_OUTPUT_COMMAND_DEACTIVATION",
+      "type": "string",
+      "default": "[BreakFast] Ultra mining mode disabled",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:14"
+    },
+    {
+      "name": "PERMISSION_LEVEL_TO_EXECUTE",
+      "type": "int",
+      "default": 0,
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/CommandConstants.java:18"
+    },
+    {
+      "name": "BREAK_BLOCK_MIN_VALUE",
+      "type": "int",
+      "default": 1,
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/ConfigConstants.java:6"
+    },
+    {
+      "name": "BREAK_BLOCK_MAX_VALUE",
+      "type": "int",
+      "default": 10,
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/ConfigConstants.java:7"
+    },
+    {
+      "name": "BREAK_BLOCK_DEFAULT_VALUE",
+      "type": "int",
+      "default": 3,
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/ConfigConstants.java:10"
+    },
+    {
+      "name": "BREAK_BLOCKS_WITH_TOOLS_DEFAULT_VALUE",
+      "type": "bool",
+      "default": true,
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/ConfigConstants.java:11"
+    },
+    {
+      "name": "SERVER_LOG_ACTIVATED_MESSAGE",
+      "type": "string",
+      "default": "{} activated BreakFast",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/LogConstants.java:6"
+    },
+    {
+      "name": "SERVER_LOG_DEACTIVATED_MESSAGE",
+      "type": "string",
+      "default": "{} deactivated BreakFast",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/constants/LogConstants.java:7"
+    },
+    {
+      "name": "MOD_ID",
+      "type": "string",
+      "default": "breakfastmod",
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/handlers/BreakFastEventsHandler.java:21"
+    },
+    {
+      "name": "PLAYERS",
+      "type": "map",
+      "default": {},
+      "minimum": null,
+      "maximum": null,
+      "persistent": false,
+      "source": "src/main/java/xyz/elebe/breakfast/helpers/PlayerActivationHelper.java:10"
+    }
+  ],
+  "commands": [
+    {
+      "path": [
+        "bf",
+        "enable"
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "require_player"
+        ],
+        [
+          "expr",
+          [
+            "put",
+            [
+              "field",
+              "PLAYERS"
+            ],
+            [
+              "ctx",
+              "uuid"
+            ],
+            true
+          ]
+        ],
+        [
+          "reply",
+          [
+            "field",
+            "PLAYER_OUTPUT_COMMAND_ACTIVATION"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/xyz/elebe/breakfast/commands/BreakFastCommand.java:28"
+    },
+    {
+      "path": [
+        "bf",
+        "disable"
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "require_player"
+        ],
+        [
+          "expr",
+          [
+            "put",
+            [
+              "field",
+              "PLAYERS"
+            ],
+            [
+              "ctx",
+              "uuid"
+            ],
+            false
+          ]
+        ],
+        [
+          "reply",
+          [
+            "field",
+            "PLAYER_OUTPUT_COMMAND_DEACTIVATION"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/xyz/elebe/breakfast/commands/BreakFastCommand.java:30"
+    }
+  ],
+  "events": [
+    {
+      "kind": "join",
+      "body": [
+        [
+          "expr",
+          [
+            "put",
+            [
+              "field",
+              "PLAYERS"
+            ],
+            [
+              "ctx",
+              "uuid"
+            ],
+            false
+          ]
+        ],
+        [
+          "reply",
+          [
+            "field",
+            "PLAYER_OUTPUT_COMMAND_DEACTIVATION"
+          ]
+        ]
+      ],
+      "source": "src/main/java/xyz/elebe/breakfast/handlers/BreakFastEventsHandler.java:46"
+    },
+    {
+      "kind": "leave",
+      "body": [
+        [
+          "expr",
+          [
+            "put",
+            [
+              "field",
+              "PLAYERS"
+            ],
+            [
+              "ctx",
+              "uuid"
+            ],
+            false
+          ]
+        ],
+        [
+          "reply",
+          [
+            "field",
+            "PLAYER_OUTPUT_COMMAND_DEACTIVATION"
+          ]
+        ]
+      ],
+      "source": "src/main/java/xyz/elebe/breakfast/handlers/BreakFastEventsHandler.java:58"
+    },
+    {
+      "kind": "break",
+      "body": [
+        [
+          "vein",
+          [
+            [
+              "scope",
+              [
+                [
+                  "if",
+                  false,
+                  [
+                    [
+                      "return",
+                      null
+                    ]
+                  ],
+                  []
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined2_player"
+                  ],
+                  [
+                    "ctx",
+                    "player"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "!",
+                    [
+                      "getOrDefault",
+                      [
+                        "field",
+                        "PLAYERS"
+                      ],
+                      [
+                        "ctx",
+                        "uuid"
+                      ],
+                      false
+                    ]
+                  ],
+                  [
+                    [
+                      "return",
+                      null
+                    ]
+                  ],
+                  []
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_heldItem"
+                  ],
+                  [
+                    "tool"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "&&",
+                    [
+                      "field",
+                      "onlyWithTools"
+                    ],
+                    [
+                      "!",
+                      [
+                        "||",
+                        [
+                          "canDig",
+                          [
+                            "var",
+                            "inlined3_heldItem"
+                          ],
+                          "pickaxe"
+                        ],
+                        [
+                          "canDig",
+                          [
+                            "var",
+                            "inlined3_heldItem"
+                          ],
+                          "shovel"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      "return",
+                      null
+                    ]
+                  ],
+                  []
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_level"
+                  ],
+                  [
+                    "ctx",
+                    "event"
+                  ]
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_center"
+                  ],
+                  [
+                    "center"
+                  ]
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_direction"
+                  ],
+                  [
+                    "axis"
+                  ]
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_maxBlocks"
+                  ],
+                  [
+                    "field",
+                    "maxBlocks"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "||",
+                    [
+                      "<",
+                      [
+                        "var",
+                        "inlined3_maxBlocks"
+                      ],
+                      1
+                    ],
+                    [
+                      ">",
+                      [
+                        "var",
+                        "inlined3_maxBlocks"
+                      ],
+                      10
+                    ]
+                  ],
+                  [
+                    [
+                      "set",
+                      [
+                        "var",
+                        "inlined3_maxBlocks"
+                      ],
+                      3
+                    ]
+                  ],
+                  []
+                ],
+                [
+                  "set",
+                  [
+                    "var",
+                    "inlined3_half"
+                  ],
+                  [
+                    "/",
+                    [
+                      "var",
+                      "inlined3_maxBlocks"
+                    ],
+                    2
+                  ]
+                ],
+                [
+                  "counted",
+                  [
+                    "set",
+                    [
+                      "var",
+                      "inlined3_dx"
+                    ],
+                    [
+                      "-",
+                      [
+                        "var",
+                        "inlined3_half"
+                      ]
+                    ]
+                  ],
+                  [
+                    "<=",
+                    [
+                      "var",
+                      "inlined3_dx"
+                    ],
+                    [
+                      "var",
+                      "inlined3_half"
+                    ]
+                  ],
+                  [
+                    [
+                      "counted",
+                      [
+                        "set",
+                        [
+                          "var",
+                          "inlined3_dy"
+                        ],
+                        [
+                          "-",
+                          [
+                            "var",
+                            "inlined3_half"
+                          ]
+                        ]
+                      ],
+                      [
+                        "<=",
+                        [
+                          "var",
+                          "inlined3_dy"
+                        ],
+                        [
+                          "var",
+                          "inlined3_half"
+                        ]
+                      ],
+                      [
+                        [
+                          "counted",
+                          [
+                            "set",
+                            [
+                              "var",
+                              "inlined3_dz"
+                            ],
+                            [
+                              "-",
+                              [
+                                "var",
+                                "inlined3_half"
+                              ]
+                            ]
+                          ],
+                          [
+                            "<=",
+                            [
+                              "var",
+                              "inlined3_dz"
+                            ],
+                            [
+                              "var",
+                              "inlined3_half"
+                            ]
+                          ],
+                          [
+                            [
+                              "set",
+                              [
+                                "var",
+                                "inlined4_offsetPos"
+                              ],
+                              [
+                                "?:",
+                                [
+                                  "==",
+                                  [
+                                    "var",
+                                    "inlined3_direction"
+                                  ],
+                                  "Y"
+                                ],
+                                [
+                                  "offset",
+                                  [
+                                    "var",
+                                    "inlined3_center"
+                                  ],
+                                  [
+                                    "var",
+                                    "inlined3_dx"
+                                  ],
+                                  [
+                                    "var",
+                                    "inlined3_dy"
+                                  ],
+                                  [
+                                    "var",
+                                    "inlined3_dz"
+                                  ]
+                                ],
+                                [
+                                  "?:",
+                                  [
+                                    "==",
+                                    [
+                                      "var",
+                                      "inlined3_direction"
+                                    ],
+                                    "Z"
+                                  ],
+                                  [
+                                    "offset",
+                                    [
+                                      "var",
+                                      "inlined3_center"
+                                    ],
+                                    [
+                                      "var",
+                                      "inlined3_dx"
+                                    ],
+                                    [
+                                      "var",
+                                      "inlined3_dy"
+                                    ],
+                                    0
+                                  ],
+                                  [
+                                    "?:",
+                                    [
+                                      "==",
+                                      [
+                                        "var",
+                                        "inlined3_direction"
+                                      ],
+                                      "X"
+                                    ],
+                                    [
+                                      "offset",
+                                      [
+                                        "var",
+                                        "inlined3_center"
+                                      ],
+                                      0,
+                                      [
+                                        "var",
+                                        "inlined3_dy"
+                                      ],
+                                      [
+                                        "var",
+                                        "inlined3_dz"
+                                      ]
+                                    ],
+                                    [
+                                      "var",
+                                      "inlined3_center"
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "if",
+                              [
+                                "!",
+                                [
+                                  "==",
+                                  [
+                                    "var",
+                                    "inlined4_offsetPos"
+                                  ],
+                                  [
+                                    "var",
+                                    "inlined3_center"
+                                  ]
+                                ]
+                              ],
+                              [
+                                [
+                                  "scope",
+                                  [
+                                    [
+                                      "set",
+                                      [
+                                        "var",
+                                        "inlined5_state"
+                                      ],
+                                      [
+                                        "stateAt",
+                                        [
+                                          "var",
+                                          "inlined4_offsetPos"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "if",
+                                      [
+                                        "||",
+                                        [
+                                          "isAir",
+                                          [
+                                            "var",
+                                            "inlined5_state"
+                                          ]
+                                        ],
+                                        [
+                                          "<",
+                                          [
+                                            "hardness",
+                                            [
+                                              "var",
+                                              "inlined5_state"
+                                            ]
+                                          ],
+                                          0
+                                        ]
+                                      ],
+                                      [
+                                        [
+                                          "return",
+                                          null
+                                        ]
+                                      ],
+                                      []
+                                    ],
+                                    [
+                                      "destroy",
+                                      [
+                                        "var",
+                                        "inlined4_offsetPos"
+                                      ],
+                                      true
+                                    ]
+                                  ]
+                                ]
+                              ],
+                              []
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "source": "src/main/java/xyz/elebe/breakfast/handlers/BreakFastEventsHandler.java:71"
+    }
+  ],
+  "warnings": [],
+  "metadata": {
+    "loader": "forge",
+    "mod_id": "breakfastmod",
+    "version": "1.0.0",
+    "name": "BreakFast Mod",
+    "description": "Mod para minar en 3x3 m\u00e1s r\u00e1pido con un comando para activarlo o desactivarlo.",
+    "entrypoints": [
+      "xyz.elebe.breakfast.handlers.BreakFastEventsHandler"
+    ],
+    "client_entrypoints": [],
+    "mixins": [],
+    "client_mixins": [],
+    "mixin_configs": [],
+    "environment": "*",
+    "descriptor": "src/main/resources/META-INF/mods.toml",
+    "warnings": [],
+    "minecraft_version": "1.19.2",
+    "minecraft_constraint": "[1.19.2,1.20)"
+  },
+  "custom_items": [],
+  "custom_blocks": [],
+  "packet_handlers": []
+}

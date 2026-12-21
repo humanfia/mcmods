@@ -1,0 +1,43 @@
+{
+  "catalog_name": "break-fast-mod-mc",
+  "upstream": {
+    "project": "break-fast-mod-mc",
+    "url": "https://github.com/leandroblandi/break-fast-mod-mc",
+    "commit_sha": "fd83f9193b818d7c3daee82b2d8b3ef5361c115f",
+    "loader": "Forge",
+    "minecraft_version": "1.19.2",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "license_sha256": "447184e21652cfa609fcef41fd7fa6cd1f969f49009743086a1f3d3e8991bb95"
+  },
+  "generator": {
+    "version": "4.0.0",
+    "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+    "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+    "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+  },
+  "target": {
+    "levilamina": "26.60.14",
+    "bds": "1.26.60.6",
+    "symbolprovider": "1.3.0",
+    "language": "C++20"
+  },
+  "manifest_entry": "breakfastmod.dll",
+  "migration": "Deterministic V4 migration",
+  "file_sha256": {
+    "LICENSE": "447184e21652cfa609fcef41fd7fa6cd1f969f49009743086a1f3d3e8991bb95",
+    "bin/breakfastmod.dll": "ca8939ded1bec4e6628346f03ff459867babebbe6e194906a0e343494f4a705e",
+    "manifest.json": "20277c82a08da990d3b11a19ac4e451e7288fa7572613d046ba08b7be01eba30",
+    "mod_ir.json": "9e37964a38c122173cc9086d5bc01ab35608d76aec5bbdee65745d117bd2c74e",
+    "src/mod/BlockRuntime.h": "8e7de0eaa182a20d1ba65fb65fe784adc23bcb8cd088146538c49f810bf2efca",
+    "src/mod/BreakFastEventsHandler.cpp": "1b6d7972124a9194f2bea8487338f931d883ac1043450566ba93d2707ca30c2e",
+    "src/mod/BreakFastEventsHandler.h": "ab9244eafaf18cf4fae4852d426bf5fc91e8fd5c8bbfdd5ee833e0a0c6adb66c",
+    "src/mod/Config.h": "fcf7faa0e963d567b2011e1925e363fa6de29561a76741048b85f0c8550d68d4",
+    "src/mod/JavaRuntime.h": "447ebaa19017496e17831b26e2bc6dd2a48dbe742b3831ff00cd606a309ae579",
+    "src/mod/LootTable.h": "e2f96560baead842186513f951c9783a8365a7457281010a932eb18671fd5099",
+    "src/mod/MemoryOperators.cpp": "79ec1d020fb14018f938f9364bd9e91a2ca2f3d7f44b7bba7fdf07d453df5d08",
+    "src/mod/ServerRuntime.h": "1a1cf78fe97cf333f815d08eeb2df119d47cec323f34a556719fe542c6790888",
+    "src/mod/TickQueue.h": "8918274724dff758c3c57b76cb4d25d981df9f3f1506a73f662b8875f89d7dc9",
+    "xmake.lua": "a6227c0303ad14c4b119367b60473fe929d6fe7e80cf2a8e42771a91eb047eb4"
+  }
+}

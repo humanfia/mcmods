@@ -1,0 +1,41 @@
+{
+  "catalog_name": "ping",
+  "upstream": {
+    "project": "ping",
+    "url": "https://github.com/supsm/ping",
+    "commit_sha": "4c94ae9ab99d81cce7fb80425f9f9427e5e5b744",
+    "loader": "Fabric",
+    "minecraft_version": "1.21.3",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "license_sha256": "dcfdac5eb53269adfa3021cc19949fff1582523a189843939cb682742977bad3"
+  },
+  "generator": {
+    "version": "4.0.0",
+    "base_commit_sha": "a1db655f24b5a5f80442d0db798d183045a0a8f6",
+    "local_changes": "Command and runtime corrections applied to the base revision. The patch digest identifies the build input, not the later merged engine.",
+    "patch_sha256": "7c8f7e5b17b546ca309ad3264ac223059da7cf3911848bd761a91aafec9e14c5"
+  },
+  "target": {
+    "levilamina": "26.60.14",
+    "bds": "1.26.60.6",
+    "symbolprovider": "1.3.0",
+    "language": "C++20"
+  },
+  "manifest_entry": "ping.dll",
+  "migration": "Deterministic V4 migration",
+  "file_sha256": {
+    "LICENSE": "dcfdac5eb53269adfa3021cc19949fff1582523a189843939cb682742977bad3",
+    "bin/ping.dll": "5d3004ec5d4396fc82502ffe5ed72ff463b561a944589a2d52101706d3d38827",
+    "manifest.json": "253d4988e70880c70293a3d86eda645f320b2636f2a04a8cf5aa39d17518236d",
+    "mod_ir.json": "4cc132d0822f04aa44ab34c606f1e2b2d44f707e1ef00b36ba81827e78edcd95",
+    "src/mod/Config.h": "b3d358ff800985e153bd2cd8e8cb94461730b2e3619bbfbabfebf9846b3ec5f9",
+    "src/mod/JavaRuntime.h": "447ebaa19017496e17831b26e2bc6dd2a48dbe742b3831ff00cd606a309ae579",
+    "src/mod/Main.cpp": "26257206afd77086be8d5af9f8098594f80a623a0376ee53184783db62c401fb",
+    "src/mod/Main.h": "de2e1cdbef732b753b7430c2b53a245a0bb0be54821bd54c31a74c35ae52bb39",
+    "src/mod/MemoryOperators.cpp": "79ec1d020fb14018f938f9364bd9e91a2ca2f3d7f44b7bba7fdf07d453df5d08",
+    "src/mod/ServerRuntime.h": "1a1cf78fe97cf333f815d08eeb2df119d47cec323f34a556719fe542c6790888",
+    "src/mod/TickQueue.h": "8918274724dff758c3c57b76cb4d25d981df9f3f1506a73f662b8875f89d7dc9",
+    "xmake.lua": "9df29c859493e4d4fce4c5a8518d14422af771e76b6bcc2daad8fc10025164a0"
+  }
+}

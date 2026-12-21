@@ -1,0 +1,100 @@
+{
+  "loader": "fabric",
+  "mod_id": "ping",
+  "version": "0.0.2",
+  "description": "Simple ping command",
+  "name": "ping",
+  "class_name": "Main",
+  "mappings": "yarn",
+  "fields": [],
+  "commands": [
+    {
+      "path": [
+        "ping"
+      ],
+      "permission": 0,
+      "body": [
+        [
+          "set",
+          [
+            "var",
+            "source"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "set",
+          [
+            "var",
+            "player"
+          ],
+          [
+            "ctx",
+            "player"
+          ]
+        ],
+        [
+          "if",
+          [
+            "==",
+            [
+              "var",
+              "player"
+            ],
+            null
+          ],
+          [
+            [
+              "return",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "reply",
+          [
+            "+",
+            [
+              "ctx",
+              "latency"
+            ],
+            " ms"
+          ]
+        ],
+        [
+          "return",
+          1
+        ]
+      ],
+      "source": "src/main/java/supsm/ping/main.java:23"
+    }
+  ],
+  "events": [],
+  "warnings": [],
+  "metadata": {
+    "loader": "fabric",
+    "mod_id": "ping",
+    "version": "0.0.2",
+    "name": "ping",
+    "description": "Simple ping command",
+    "entrypoints": [
+      "supsm.ping.main"
+    ],
+    "client_entrypoints": [],
+    "mixins": [],
+    "client_mixins": [],
+    "mixin_configs": [],
+    "environment": "server",
+    "descriptor": "src/main/resources/fabric.mod.json",
+    "warnings": [],
+    "minecraft_version": "1.21.3",
+    "minecraft_constraint": "*"
+  },
+  "custom_items": [],
+  "custom_blocks": [],
+  "packet_handlers": []
+}

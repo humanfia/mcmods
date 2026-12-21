@@ -1,0 +1,7 @@
+{
+  "name": "ping",
+  "entry": "ping.dll",
+  "version": "0.0.2",
+  "type": "native",
+  "platform": "server"
+}
